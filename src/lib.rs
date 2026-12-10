@@ -59,6 +59,9 @@
 
 #[cfg(feature = "alloc")]
 pub extern crate alloc;
+#[cfg(feature = "io")]
+/// Re-export of the optional `amplify_io` dependency.
+pub extern crate amplify_io;
 
 #[cfg(feature = "ascii")]
 pub extern crate ascii;
@@ -69,10 +72,13 @@ pub use collections::hashbrown;
 #[cfg(feature = "heapless")]
 pub use collections::heapless;
 
+pub mod array;
 mod error;
 mod base;
 mod specifics;
 mod imp;
+#[cfg(feature = "io")]
+pub mod io;
 #[cfg(feature = "alloc")]
 mod aliases;
 #[cfg(feature = "heapless")]
@@ -82,6 +88,7 @@ mod macros;
 
 #[cfg(feature = "alloc")]
 pub use aliases::*;
+pub use array::*;
 pub use base::{Confined, Entry, ItemLen};
 pub use error::Error;
 #[cfg(feature = "heapless")]

@@ -115,3 +115,23 @@ impl<const MIN_LEN: usize, const MAX_LEN: usize> Confined<String, MIN_LEN, MAX_L
         Ok(self.0.remove(index))
     }
 }
+
+#[cfg(feature = "std")]
+mod io {
+    use alloc::string::String;
+    use alloc::vec::Vec;
+    use std::io;
+
+    use crate::Confined;
+
+    impl<const MIN_LEN: usize, const MAX_LEN: usize> Confined<String, MIN_LEN, MAX_LEN> {
+        /// Reads UTF-8 text from `reader` to EOF while enforcing
+        /// `MIN_LEN..=MAX_LEN` byte bounds without allocating beyond `MAX_LEN`.
+        pub fn try_from_read(reader: impl io::Read) -> io::Result<Self> {
+            let bytes = Confined::<Vec<u8>, MIN_LEN, MAX_LEN>::try_from_read(reader)?;
+            let text = String::from_utf8(bytes.release())
+                .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+            Ok(Self(text))
+        }
+    }
+}
