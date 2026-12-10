@@ -21,21 +21,28 @@ name = "cortex_m"
 required-features = ["heapless"]
 
 [dependencies]
+collections = { package = "collections-traits", version = "0.2.0", default-features = false }
 amplify_num = { version = "0.6.0-beta.1", default-features = false }
-collections = { package = "collections-traits", version = "0.1.0", default-features = false }
+amplify_io = { version = "0.1.0", path = "../amplify-io", optional = true, default-features = false }
 
 ascii = { version = "1.1.0", default-features = false, optional = true }
 indexmap = { version = "2.14.2", default-features = false, optional = true }
+rand = { version = "0.9.1", optional = true }
 
 serde = { version = "1", default-features = false, features = ["derive"], optional = true }
 
-[features]
-default = ["std", "hex"]
-all = ["std", "hex", "ascii-serde", "indexmap", "hashbrown", "heapless", "serde"]
+[dev-dependencies]
+serde_json = "1.0"
 
-alloc = ["collections/alloc", "amplify_num/alloc", "serde?/alloc"]
-std = ["alloc", "collections/std", "ascii?/std", "indexmap?/std", "amplify_num/std", "serde?/std"]
+[features]
+default = ["std", "hex", "io"]
+all = ["std", "hex", "io", "rand", "ascii-serde", "indexmap", "hashbrown", "heapless", "serde"]
+
+alloc = ["collections/alloc", "amplify_num/alloc", "amplify_io?/alloc", "serde?/alloc"]
+std = ["alloc", "collections/std", "ascii?/std", "indexmap?/std", "amplify_num/std", "amplify_io?/std", "serde?/std"]
+io = ["std", "dep:amplify_io"]
 hex = ["amplify_num/hex"]
+rand = ["dep:rand"]
 
 ascii = ["alloc", "dep:ascii", "ascii/alloc", "collections/ascii"]
 indexmap = ["alloc", "dep:indexmap", "collections/indexmap"]

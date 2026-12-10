@@ -175,3 +175,12 @@ impl<T, const MIN_LEN: usize, const MAX_LEN: usize> Confined<VecDeque<T>, MIN_LE
         Ok(self.0.remove(index).expect("element within the length"))
     }
 }
+
+#[cfg(feature = "io")]
+impl<T, const MIN_LEN: usize, const MAX_LEN: usize> amplify_io::AsDequeRef<T>
+    for Confined<VecDeque<T>, MIN_LEN, MAX_LEN>
+{
+    fn as_deque_ref(&self) -> &VecDeque<T> {
+        &self.0
+    }
+}
